@@ -23,12 +23,17 @@ export const kennzahlen = {
 // Verlauf über 30 Tage: Gesamt-, Nachrichten- und Kurs-Score (0–100)
 const news = [53, 55, 57, 52, 58, 61, 57, 64, 65, 59, 67, 70, 66, 69, 72, 73];
 const kurs = [45, 46, 49, 47, 51, 53, 50, 55, 56, 54, 57, 59, 58, 60, 61, 62];
-export const verlauf = news.map((n, i) => ({
-  tag: `${String(3 + i * 2).padStart(2, '0')}.11.`,
-  nachrichten: n,
-  kurse: kurs[i],
-  gesamt: Math.round((0.8 * n + 0.2 * kurs[i]) * 10) / 10,
-}));
+const start = new Date(2026, 10, 3); // 03.11.2026
+export const verlauf = news.map((n, i) => {
+  const d = new Date(start);
+  d.setDate(start.getDate() + i * 2);
+  return {
+    tag: `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.`,
+    nachrichten: n,
+    kurse: kurs[i],
+    gesamt: Math.round((0.8 * n + 0.2 * kurs[i]) * 10) / 10,
+  };
+});
 
 export const nachrichten = [
   { id: 1, zeit: '02.12. 21:40', ticker: 'NVDA', titel: 'Nvidia posts record revenue as data center demand surges', quelle: 'Reuters', klasse: 'positiv', wert: 0.5 },
