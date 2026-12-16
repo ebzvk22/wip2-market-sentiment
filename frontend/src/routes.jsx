@@ -4,6 +4,7 @@ import Marktdaten from './pages/Marktdaten.jsx';
 import Analyse from './pages/Analyse.jsx';
 import Wertpapiere from './pages/Wertpapiere.jsx';
 import Auswertungen from './pages/Auswertungen.jsx';
+import Einstellungen from './pages/Einstellungen.jsx';
 import Login from './pages/Login.jsx';
 
 // Alle Seiten der Anwendung. Die Reihenfolge bestimmt die Navigation.
@@ -14,6 +15,7 @@ export const seiten = [
   { pfad: '/analyse', titel: 'Sentiment-Analyse', element: <Analyse /> },
   { pfad: '/wertpapiere', titel: 'Wertpapiere', element: <Wertpapiere /> },
   { pfad: '/auswertungen', titel: 'Auswertungen', element: <Auswertungen /> },
+  { pfad: '/einstellungen', titel: 'Einstellungen', element: <Einstellungen /> },
 ];
 
 export const login = <Login />;
