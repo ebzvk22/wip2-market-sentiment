@@ -31,3 +31,6 @@ Das Frontend zeigt aktuell **fiktive Beispieldaten**. Azure, Datenbank, Importe 
 - Ein Jira-Ticket = ein Branch = ein Pull Request, z. B. `MS-27-frontend-grundgeruest`
 - Ticketnummer in jede Commit-Nachricht, z. B. `MS-27 Navigation ergänzt`
 - Keine Passwörter oder API-Schlüssel ins Repository
+- `main` ist geschützt: Änderungen nur per Pull Request mit mindestens einem Review
+
+Alle Regeln mit Beispielen und Befehlen: [CONTRIBUTING.md](CONTRIBUTING.md)
