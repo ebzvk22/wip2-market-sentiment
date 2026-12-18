@@ -1,7 +1,8 @@
-# Repository-Einstellungen (einmalig, nur mit Admin-Rechten)
+# Repository-Einstellungen (einmalig, nur durch den Owner-Account)
 
 Diese Einstellungen setzen die Regeln aus [CONTRIBUTING.md](../CONTRIBUTING.md) technisch durch.
-Sie kann nur jemand mit **Admin-Rechten** am Repository vornehmen (aktuell: Repository-Eigentümerin).
+Das Repository gehört einem persönlichen GitHub-Account. Dort gibt es nur einen **Owner** und **Collaborators**,
+eine Admin-Rolle lässt sich nicht vergeben. Die Einstellungen auf dieser Seite nimmt deshalb Elisabeth vor.
 
 **Reihenfolge beachten:** Erst den Pull Request mit dem Grundgerüst (MS-27) und danach den Pull Request mit
 diesen Regeln mergen, **dann** den Schutz für `main` aktivieren. Sonst wartet ein offener Pull Request auf eine
@@ -9,21 +10,22 @@ Prüfung, die es auf seinem Branch noch nicht gibt.
 
 ## 1. Teammitglieder einladen
 
-Settings → Collaborators → „Add people“, Rolle **Write**.
+Settings → Collaborators → „Add people“. Eine Rolle wird nicht abgefragt, Collaborators haben immer Schreibzugriff.
 Alle 8 Teammitglieder brauchen Schreibzugriff. Die Eingeladenen müssen die Einladung per E-Mail bestätigen.
 
 | Person | Rolle im Team | GitHub-Name | Zugriff |
 |---|---|---|---|
-| Elisabeth Bezverkha | Projektleitung | ebzvk22 | Admin |
-| Ewa Posnjak | Technical Lead | ewaposnjak | Write (Admin empfohlen) |
-| Souhaib Boujemoui | Requirements & QA Lead | Souhaib317 | Write |
-| L. Cordes | Frontend Lead | luisacordes2002-droid | Write |
-| F. Ipkin | Frontend/UX | fatmaipk | Write |
-| S. Habtemichael | Sentiment Analyst | Sesinaa | Write |
+| Elisabeth Bezverkha | Projektleitung | ebzvk22 | Owner |
+| Ewa Posnjak | Technical Lead | ewaposnjak | Collaborator |
+| Souhaib Boujemoui | Requirements & QA Lead | Souhaib317 | Collaborator |
+| L. Cordes | Frontend Lead | luisacordes2002-droid | Collaborator |
+| F. Ipkin | Frontend/UX | fatmaipk | Collaborator |
+| S. Habtemichael | Sentiment Analyst | Sesinaa | Collaborator |
 | N. Keleta | Backend | *fehlt noch* | – |
 | M. Ahmadi | Data Engineer | *fehlt noch* | – |
 
-Der Technical Lead braucht Admin-Rechte, um GitHub-Secrets für das Azure-Deployment zu hinterlegen.
+GitHub-Secrets für das Azure-Deployment dürfen auch
+Collaborators anlegen, z. B. mit `gh secret set`. Das übernimmt der Technical Lead.
 
 ## 2. Allgemeine Einstellungen
 
