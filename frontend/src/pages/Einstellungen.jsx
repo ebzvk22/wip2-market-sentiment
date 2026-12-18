@@ -1,0 +1,47 @@
+import { useState } from 'react';
+import { Karte, Klasse, Seitenkopf } from '../components/Bausteine.jsx';
+import { regeln, wertpapiere } from '../data/beispieldaten.js';
+
+export default function Einstellungen() {
+  const [tage, setTage] = useState(30);
+  const [gespeichert, setGespeichert] = useState(false);
+
+  return (
+    <>
+      <Seitenkopf titel="Einstellungen" text="Voreinstellungen werden später serverseitig je Benutzer gespeichert" />
+
+      <div className="grid cols">
+        <Karte titel="Persönliche Voreinstellungen" tag="LF-03">
+          <span className="lbl">Standard-Zeitraum</span>
+          <div className="segment" role="group" aria-label="Standard-Zeitraum" style={{ alignSelf: 'flex-start' }}>
+            {[7, 30, 90].map((t) => (
+              <button key={t} className={t === tage ? 'active' : ''} onClick={() => { setTage(t); setGespeichert(false); }}>{t} Tage</button>
+            ))}
+          </div>
+          <label className="lbl" htmlFor="stdwp">Standard-Wertpapier (aus Beobachtungsliste)</label>
+          <select id="stdwp" className="input" onChange={() => setGespeichert(false)}>
+            {wertpapiere.map((w) => <option key={w.ticker}>{w.ticker} – {w.name}</option>)}
+          </select>
+          <div className="row">
+            <button className="btn primary" onClick={() => setGespeichert(true)}>Speichern</button>
+            {gespeichert && <span className="lbl">Gespeichert (nur in dieser Sitzung)</span>}
+          </div>
+        </Karte>
+
+        <Karte titel="Schwellenwert-Benachrichtigungen" tag="Kann · LF-23" kann>
+          {regeln.map((r) => (
+            <div key={r.id} className="box row between" style={{ padding: '10px 12px', fontSize: 14 }}>
+              <span>{r.text}</span>
+              <Klasse klasse={r.zustand === 'ausgelöst' ? 'negativ' : 'neutral'}>{r.zustand}</Klasse>
+            </div>
+          ))}
+          <span className="lbl" style={{ fontSize: 12 }}>Zustellung nur in der Anwendung. Anlegen und Löschen von Regeln folgt, falls die Kann-Anforderung umgesetzt wird.</span>
+        </Karte>
+
+        <Karte titel="Konto">
+          <p style={{ fontSize: 14, lineHeight: 1.7 }}>Anmeldung über Microsoft Entra ID<br /><span className="lbl">Name und Rolle kommen nach dem Login aus der API.</span></p>
+        </Karte>
+      </div>
+    </>
+  );
+}
