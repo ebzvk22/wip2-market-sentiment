@@ -1,0 +1,57 @@
+# Prüft bei jedem Pull Request nach main, ob Branch, Titel und Commits
+# mit der Jira-Ticketnummer beginnen (Regeln siehe CONTRIBUTING.md).
+name: Ticketnummer pruefen
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  ticketnummer:
+    name: Ticketnummer pruefen
+    runs-on: ubuntu-latest
+    steps:
+      - name: Branch, Titel und Commits pruefen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMMER: ${{ github.event.pull_request.number }}
+          BRANCH: ${{ github.head_ref }}
+          TITEL: ${{ github.event.pull_request.title }}
+        run: |
+          fehler=0
+
+          if [[ "$BRANCH" =~ ^MS-[0-9]+-[a-z0-9-]+$ ]]; then
+            echo "OK     Branch: $BRANCH"
+          else
+            echo "::error::Branch-Name '$BRANCH' passt nicht zu MS-<Nummer>-<beschreibung> (klein, ohne Umlaute), z. B. MS-48-kleine-bildschirme"
+            fehler=1
+          fi
+
+          if [[ "$TITEL" =~ ^MS-[0-9]+\  ]]; then
+            echo "OK     Titel: $TITEL"
+          else
+            echo "::error::Titel '$TITEL' muss mit der Ticketnummer beginnen, z. B. 'MS-48 Darstellung auf kleinen Bildschirmen'"
+            fehler=1
+          fi
+
+          while IFS= read -r zeile; do
+            [ -z "$zeile" ] && continue
+            # Merge-Commits von "Update branch" sind erlaubt
+            if [[ "$zeile" =~ ^MS-[0-9]+\  ]] || [[ "$zeile" =~ ^Merge\  ]]; then
+              echo "OK     Commit: $zeile"
+            else
+              echo "::error::Commit '$zeile' beginnt nicht mit der Ticketnummer (z. B. 'MS-48 Navigation angepasst')"
+              fehler=1
+            fi
+          done < <(gh api "repos/$REPO/pulls/$PR_NUMMER/commits" --paginate --jq '.[].commit.message | split("\n")[0]')
+
+          if [ "$fehler" -ne 0 ]; then
+            echo "Hinweis: Commit-Nachrichten lassen sich mit 'git commit --amend' bzw. 'git rebase -i' korrigieren, Titel direkt im Pull Request."
+            exit 1
+          fi
